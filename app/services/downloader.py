@@ -37,15 +37,7 @@ class DownloaderService:
             'quiet': True,
             'no_warnings': True,
             'extract_flat': 'in_playlist',
-            'extractor_args': {
-                'youtube': {
-                    'player_client': ['android', 'web', 'ios', 'mweb'],
-                    'skip': ['hls', 'dash']
-                }
-            },
-            'http_headers': {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
-            }
+            'js_runtimes': {'deno': {}, 'node': {}},
         }
         try:
             with YoutubeDL(ydl_opts) as ydl:
@@ -136,15 +128,7 @@ class DownloaderService:
             'quiet': True,
             'no_warnings': True,
             'nocheckcertificate': True,
-            'extractor_args': {
-                'youtube': {
-                    'player_client': ['android', 'web', 'ios', 'mweb'],
-                    'skip': ['hls', 'dash']
-                }
-            },
-            'http_headers': {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36'
-            }
+            'js_runtimes': {'deno': {}, 'node': {}},
         }
 
         try:

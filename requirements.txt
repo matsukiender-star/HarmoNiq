@@ -9,5 +9,5 @@ websockets
 aiofiles
 static-ffmpeg
 jinja2
-yt-dlp
+yt-dlp[default]
 pyinstaller

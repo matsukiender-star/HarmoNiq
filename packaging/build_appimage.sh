@@ -24,13 +24,14 @@ echo ">> [1/4] Construyendo imagen de build (Ubuntu 22.04 / glibc 2.35)..."
 
 echo ">> [2/4] Compilando con PyInstaller dentro del contenedor..."
 "${ENGINE}" run --rm \
+    --network=host \
     -v "${PROJECT_DIR}":/src:z \
     -w /src \
     "${IMAGE}" \
     bash -euxo pipefail -c '
         pip install --no-cache-dir \
             PySide6 fastapi uvicorn shazamio mutagen aiohttp python-multipart \
-            websockets aiofiles static-ffmpeg jinja2 yt-dlp certifi pyinstaller
+            websockets aiofiles static-ffmpeg jinja2 "yt-dlp[default]" certifi pyinstaller
 
         # ffmpeg estatico, para no depender de descargas en el primer arranque.
         # BtbN (GitHub) es la fuente principal por confiabilidad; johnvansickle

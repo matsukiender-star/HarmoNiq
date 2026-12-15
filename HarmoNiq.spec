@@ -28,7 +28,7 @@ hiddenimports = [
     'app.services.shazam_service', 'app.services.tagger',
 ]
 
-for pkg in ('shazamio', 'shazamio_core', 'yt_dlp', 'static_ffmpeg', 'certifi', 'mutagen'):
+for pkg in ('shazamio', 'shazamio_core', 'yt_dlp', 'yt_dlp_ejs', 'static_ffmpeg', 'certifi', 'mutagen'):
     try:
         d, b, h = collect_all(pkg)
         datas += d; binaries += b; hiddenimports += h
